@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { API_ENDPOINTS } from './config/apiConfig';
 
 function App() {
     const [vehicles, setVehicles] = useState([]);
@@ -10,13 +11,13 @@ function App() {
 
     useEffect(() => {
         // Fetch vehicle locations
-        fetch('https://yxnqsooy4j.execute-api.us-east-2.amazonaws.com/prod/gps')
+        fetch(API_ENDPOINTS.GPS)
             .then((res) => res.json())
             .then((data) => setVehicles(data))
             .catch((error) => console.error('Error fetching vehicle data:', error));
 
         // Fetch video files
-        fetch('https://yxnqsooy4j.execute-api.us-east-2.amazonaws.com/prod/videos?vehicleId=vehicle001')
+        fetch(`${API_ENDPOINTS.VIDEOS}?vehicleId=vehicle001`)
             .then((res) => res.json())
             .then((data) => setVideos(data))
             .catch((error) => console.error('Error fetching video data:', error));
