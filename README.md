@@ -2,6 +2,20 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## API Configuration
+
+This dashboard now includes centralized API configuration with support for premium request budgets. See [src/config/README.md](src/config/README.md) for details.
+
+### Premium Request Budget
+
+The dashboard is configured with **premium tier** settings, providing:
+- **200 requests/second** rate limit (4x higher than basic)
+- **500 request burst capacity** (5x higher than basic)
+- **2,000,000 monthly request quota** (20x higher than basic)
+- **70,000 daily request quota** (14x higher than basic)
+
+These settings are defined in `src/config/apiConfig.js` and can be synchronized with AWS API Gateway Usage Plans.
+
 ## Available Scripts
 
 In the project directory, you can run:
